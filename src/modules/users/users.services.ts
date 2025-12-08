@@ -60,7 +60,7 @@ const updateUser = async (id: string, payload: Record<string, unknown>) => {
     name = COALESCE($1, name),
     email = COALESCE($2, email),
     phone = COALESCE($3, phone),
-    role = COALESCE($4, role) WHERE id=$5 RETURNING name, email, phone, role
+    role = COALESCE($4, role) WHERE id=$5 RETURNING id, name, email, phone, role
     `,
     [
       cleanValue(name),
@@ -74,6 +74,15 @@ const updateUser = async (id: string, payload: Record<string, unknown>) => {
 };
 
 const deleteUser = async (id: string) => {
+  await pool.query(
+    `
+  DELETE FROM bookings
+  WHERE customer_id = $1
+  AND status != 'active'
+`,
+    [id],
+  );
+
   const result = await pool.query(
     `
     DELETE FROM users u 

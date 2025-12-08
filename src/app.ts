@@ -14,7 +14,11 @@ app.use('/api/v1/vehicles', vehicleRouter);
 app.use('/api/v1/bookings', bookingRouter);
 
 app.get('/', (req: Request, res: Response) => {
-  res.send('Vehicle Rental API is running...');
+  res.send('Welcome to vehicle rental app');
+});
+
+app.use((req: Request, res: Response) => {
+  res.status(404).json({ message: 'Not Found The Route' });
 });
 
 export default app;

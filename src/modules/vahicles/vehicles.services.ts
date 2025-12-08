@@ -68,15 +68,25 @@ const updateVehicle = async (id: string, payload: Record<string, unknown>) => {
 };
 
 const deleteVehicle = async (id: string) => {
+  await pool.query(
+    `
+  DELETE FROM bookings
+  WHERE vehicle_id = $1
+  AND status != 'active'
+`,
+    [id],
+  );
+
   const result = await pool.query(
     `
-    DELETE FROM vehicles v
-    WHERE v.id = $1
-    AND NOT EXISTS (
-    SELECT 1 FROM bookings b WHERE b.vehicle_id = v.id
-    AND b.status = 'active'
-    )
-    `,
+  DELETE FROM vehicles
+  WHERE id = $1
+  AND NOT EXISTS (
+    SELECT 1 FROM bookings
+    WHERE vehicle_id = $1
+    AND status = 'active'
+  )
+`,
     [id],
   );
   return result;

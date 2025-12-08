@@ -111,6 +111,7 @@ const deleteVehicle = async (req: Request, res: Response) => {
       });
     }
     const result = await vehicleService.deleteVehicle(vehicleId as string);
+    console.log(result);
     if (result.rowCount === 0) {
       return res.status(404).json({
         success: false,
@@ -122,9 +123,11 @@ const deleteVehicle = async (req: Request, res: Response) => {
       message: 'Vehicle deleted successfully',
     });
   } catch (error) {
+    console.log(error);
     res.status(500).json({
-      success: true,
+      success: false,
       message: 'Server Side Error',
+      error,
     });
   }
 };
