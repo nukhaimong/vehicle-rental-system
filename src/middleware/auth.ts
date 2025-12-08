@@ -24,7 +24,6 @@ const auth = (...roles: string[]) => {
       ) as JwtPayload;
 
       req.user = decodeToken;
-      console.log('decodeToken:', decodeToken);
 
       if (roles.length && !roles.includes(decodeToken.role)) {
         return res.status(403).json({

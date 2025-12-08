@@ -31,9 +31,19 @@ const getBooking = async (req: Request, res: Response) => {
     res.status(200).json({
       success: true,
       message: 'Bookings retrieved successfully',
-      data: result.rows[0],
+      data: result.rows.map((booking) => ({
+        ...booking,
+        rent_start_date: booking.rent_start_date.toISOString().slice(0, 10),
+        rent_end_date: booking.rent_end_date.toISOString().slice(0, 10),
+        total_price: Number(booking.total_price),
+      })),
     });
-  } catch (error) {}
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Server side error',
+    });
+  }
 };
 
 const updateBooking = async (req: Request, res: Response) => {

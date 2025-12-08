@@ -98,7 +98,7 @@ const deleteUser = async (req: Request, res: Response) => {
     if (result.rowCount === 0) {
       return res.status(404).json({
         success: false,
-        message: 'User not found',
+        message: 'No user found with this id or user is active booking',
       });
     }
     res.status(200).json({
